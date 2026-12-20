@@ -63,9 +63,9 @@ Left out:
 
 ### Recovering an abandoned lock
 
-Only one run at a time is allowed per clone and its worktrees. Ctrl+C and `SIGTERM` clean up, but a killed process or a reboot leaves `local-ci.lock` in the Git common directory, and the next run prints its path and owner record. To recover:
+Only one run at a time is allowed per clone and its worktrees. Ctrl+C and `SIGTERM` stop the job's process group and clean up, but a process that started its own group or session can outlive an interrupted run, so check for leftovers. A killed process or a reboot leaves `local-ci.lock` in the Git common directory. The next run prints its path and owner record. To recover:
 
 1. Check whether the recorded `pid` is still running. It is the same process only if `bootId` matches `/proc/sys/kernel/random/boot_id` and `startTime` matches field 22 of `/proc/<pid>/stat`. If it is, wait for it.
 2. If `jobGroup` is set, check it the same way against `jobGroupStartTime`, and stop that process group only if it belongs to the run.
-3. Delete `<temp>/checkout`, run `git worktree remove <temp>/checkout`, then delete the `temp` directory and the lock directory.
-4. Run the recorded `sha` again, with `--post` if `post` is true, so that no status stays pending.
+3. If `temp` is null, no worktree was created: delete only the lock directory. Otherwise delete `<temp>/checkout`, run `git worktree remove <temp>/checkout`, then delete the `temp` directory and the lock directory.
+4. Run the recorded `sha` again (or the original PR number if `sha` is null), with `--post` if `post` is true, so that no status stays pending.
