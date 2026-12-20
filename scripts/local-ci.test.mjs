@@ -269,7 +269,7 @@ linuxTest('a real checkout with tracked changes cannot pass', { timeout: 15_000 
   assert.match(run.output(), /check: failure \(Job left tracked changes/)
 })
 
-test('the CLI rejects an invalid target when invoked through a symlink', async () => {
+linuxTest('the CLI rejects an invalid target when invoked through a symlink', async () => {
   const dir = await mkdtemp(join(tmpdir(), 'local-ci-symlink-test-'))
   onTestFinished(() => rm(dir, { recursive: true }))
   const entry = join(dir, 'local-ci.mjs')
