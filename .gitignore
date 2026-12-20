@@ -13,3 +13,6 @@ release/
 build/
 test-results/
 e2e-artifacts/
+
+# Logs of local CI runs (pnpm ci:local).
+/.local-ci/

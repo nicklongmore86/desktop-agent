@@ -23,6 +23,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
+    "ci:local": "node scripts/local-ci.mjs",
     "dist:win": "node scripts/build-job-helper.mjs && electron-vite build && electron-builder --win nsis --x64 --publish never"
   },
   "dependencies": {
